@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+llama-index
+llama-index-vector-stores-chroma
+llama-index-embeddings-huggingface
+chromadb
+streamlit
+docx2txt
+pypdf
+python-docx
+PyPDF2
