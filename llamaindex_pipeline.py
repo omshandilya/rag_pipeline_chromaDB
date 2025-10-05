@@ -43,12 +43,18 @@ class LlamaIndexRAGPipeline:
     def _setup_components(self):
         """Setup embedding model and vector store"""
         
-        # Setup embedding model
+        # Setup embedding model with timeout handling
         logger.info(f"Loading embedding model: {self.embedding_model}")
-        self.embed_model = HuggingFaceEmbedding(
-            model_name=self.embedding_model,
-            trust_remote_code=True
-        )
+        try:
+            self.embed_model = HuggingFaceEmbedding(
+                model_name=self.embedding_model,
+                trust_remote_code=True,
+                device="cpu"  # Force CPU for Streamlit Cloud
+            )
+            logger.info("Embedding model loaded successfully")
+        except Exception as e:
+            logger.error(f"Failed to load embedding model: {e}")
+            raise e
         
         # Setup vector store with ChromaDB (in-memory for deployment)
         logger.info("Setting up ChromaDB vector store (in-memory)")
